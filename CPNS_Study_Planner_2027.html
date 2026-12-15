@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#f8c8dc">
+<title>CPNS Study Planner 2027</title>
+<style>
+:root{--pink:#f8c8dc;--pink2:#fce7f0;--lilac:#d9ccff;--lilac2:#f0ebff;--ink:#493b59;--muted:#81758d;--white:#fffafd;--line:#eaddec}
+*{box-sizing:border-box}body{margin:0;background:linear-gradient(145deg,#fff4f8,#f5f0ff);color:var(--ink);font:15px/1.5 system-ui,-apple-system,Segoe UI,sans-serif}
+header{padding:28px 18px 20px;text-align:center;background:linear-gradient(120deg,#f8c8dc,#ded2ff);border-radius:0 0 28px 28px}
+h1{font-size:clamp(25px,6vw,38px);margin:0;font-family:Georgia,serif;letter-spacing:.5px}header p{margin:7px 0 0}
+.wrap{max-width:900px;margin:auto;padding:16px}.chips{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-top:14px}.chip{background:#ffffffb8;padding:6px 11px;border-radius:99px;font-size:12px}
+nav{display:flex;gap:8px;overflow:auto;padding:12px 0;position:sticky;top:0;background:#fff8;backdrop-filter:blur(10px);z-index:3}
+nav button,.btn{border:0;border-radius:13px;padding:10px 14px;background:#fff;color:var(--ink);font-weight:650;white-space:nowrap;cursor:pointer}
+nav button.active,.btn.primary{background:var(--ink);color:white}
+.card{background:var(--white);border:1px solid var(--line);border-radius:20px;padding:17px;margin:12px 0;box-shadow:0 8px 25px #59466a0b}
+h2{font-size:20px;margin:0 0 10px}h3{font-size:16px;margin:12px 0 7px}.muted{color:var(--muted);font-size:13px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:10px}
+.stat{background:var(--pink2);border-radius:16px;padding:13px}.stat:nth-child(2){background:var(--lilac2)}
+.big{font-size:25px;font-weight:800}.bar{height:10px;background:#eee5f1;border-radius:99px;overflow:hidden}.bar span{display:block;height:100%;background:linear-gradient(90deg,#efabc9,#b7a2f5);width:0}
+.task{display:flex;gap:10px;align-items:flex-start;padding:9px 0;border-bottom:1px solid #f0e8f0}.task:last-child{border:0}input[type=checkbox]{accent-color:#b18cdb;width:18px;height:18px;margin-top:2px;flex-shrink:0}
+.task label{flex:1}.task small{display:block;color:var(--muted)}
+.pill{display:inline-block;background:var(--lilac2);padding:4px 9px;border-radius:99px;font-size:12px;margin:2px}
+section[hidden]{display:none}.daybtns{display:flex;gap:7px;flex-wrap:wrap;margin:10px 0}.daybtns button{border:1px solid var(--line);background:white;border-radius:12px;padding:8px 12px;color:var(--ink)}.daybtns button.active{background:var(--lilac);border-color:var(--lilac)}
+footer{text-align:center;color:var(--muted);font-size:12px;padding:22px}
+.actions{display:flex;gap:8px;flex-wrap:wrap}.btn{border:1px solid var(--line)}.danger{background:#fff0f3;color:#994e6b}
+@media(max-width:520px){.wrap{padding:12px}nav button{padding:9px 12px}.card{padding:14px}}
+</style></head>
+<body>
+<header><div>🎀 ✧･ﾟ: *✧･ﾟ:* 🎀</div><h1>CPNS STUDY PLANNER 2027</h1><p>Little steps, big future ✨</p><div class="chips"><span class="chip">Target utama: BSSN</span><span class="chip">Fokus: SKD + skill administrasi</span><span class="chip">Belajar ±1 jam/hari</span></div></header>
+<div class="wrap">
+<nav>
+<button class="active" data-tab="home">🏠 Beranda</button><button data-tab="jadwal">🗓️ Jadwal</button><button data-tab="roadmap">🧭 Roadmap</button><button data-tab="skills">💻 Skill</button><button data-tab="tracker">📈 Tracker</button>
+</nav>
+<section id="home">
+<div class="card"><h2>Hai, pejuang CPNS! 🌷</h2><p>Mulai pelan-pelan, yang penting konsisten. Centang kegiatan setelah selesai; progres tersimpan otomatis di browser/perangkat ini.</p>
+<div class="grid"><div class="stat"><div class="muted">Target latihan pribadi</div><div class="big">410+</div><small>Bukan passing grade resmi</small></div><div class="stat"><div class="muted">Durasi harian</div><div class="big">60 menit</div><small>Sabtu 90 menit · Minggu istirahat</small></div></div>
+<h3>Progres seluruh checklist</h3><div class="bar"><span id="allbar"></span></div><p class="muted" id="alltext">0 selesai</p></div>
+<div class="card"><h2>Rutinitas hari ini</h2><p class="muted">Gunakan jadwal mingguan di tab Jadwal. Tidak harus sempurna—lanjut lagi besok.</p><div class="actions"><button class="btn primary" onclick="showTab('jadwal')">Lihat jadwal →</button><button class="btn" onclick="showTab('tracker')">Catat nilai tryout</button></div></div>
+<div class="card"><h2>Ingat ya 💗</h2><p>Formasi, syarat usia, jadwal, dan nilai ambang batas CPNS 2027 harus mengikuti pengumuman resmi BKN/SSCASN dan instansi. Planner ini untuk persiapan belajar, bukan pengumuman seleksi.</p></div>
+</section>
+<section id="jadwal" hidden><div class="card"><h2>Jadwal belajar mingguan</h2><p class="muted">Pilih hari untuk melihat fokus dan checklist-nya.</p><div class="daybtns" id="days"></div><div id="daycontent"></div></div></section>
+<section id="roadmap" hidden><div class="card"><h2>Roadmap persiapan</h2><p class="muted">Target waktu fleksibel; sesuaikan dengan sekolah dan pengumuman resmi.</p><div id="roadmaplist"></div></div></section>
+<section id="skills" hidden><div class="card"><h2>Mini academy: skill administrasi</h2><p class="muted">Latih sedikit demi sedikit. Skill ini berguna untuk pekerjaan administrasi, tetapi tidak menggantikan syarat formasi.</p><div id="skilllist"></div></div></section>
+<section id="tracker" hidden><div class="card"><h2>Score tracker ✨</h2><p class="muted">Masukkan hasil tryout sendiri. Ini target latihan pribadi, bukan passing grade resmi.</p><div class="grid"><div><label>TWK</label><input id="twk" type="number" min="0" max="150" placeholder="Nilai TWK"></div><div><label>TIU</label><input id="tiu" type="number" min="0" max="175" placeholder="Nilai TIU"></div><div><label>TKP</label><input id="tkp" type="number" min="0" max="225" placeholder="Nilai TKP"></div></div><h3>Total nilai</h3><div class="big" id="total">—</div><button class="btn primary" id="saveScore">Simpan nilai</button><p class="muted" id="scoreMsg"></p></div>
+<div class="card"><h2>Backup & reset</h2><p class="muted">Data tersimpan lokal di browser. Ekspor backup secara berkala agar bisa dipindahkan ke perangkat lain.</p><div class="actions"><button class="btn primary" id="export">⬇️ Ekspor progres</button><label class="btn" for="importFile">⬆️ Impor progres</label><input id="importFile" type="file" accept="application/json" hidden><button class="btn danger" id="reset">Reset semua checklist</button></div></div></section>
+<footer>Made with bows & ambition 🎀 · CPNS Study Planner 2027</footer>
+</div>
+<script>
+const schedule={
+Senin:{title:"TWK — Pancasila & UUD 1945",tasks:["Baca ringkasan Pancasila dan penerapannya (20 menit)","Pelajari pokok UUD 1945 (20 menit)","Kerjakan 10–15 soal TWK dan cek pembahasan (20 menit)"]},
+Selasa:{title:"TIU — Numerik",tasks:["Latihan operasi hitung dan pecahan (15 menit)","Pelajari perbandingan, persen, dan rasio (20 menit)","Kerjakan 10 soal numerik dengan timer (25 menit)"]},
+Rabu:{title:"TKP — Pelayanan publik & integritas",tasks:["Pelajari prinsip pelayanan publik (15 menit)","Bahas 5 contoh situasi TKP (20 menit)","Kerjakan 10 soal dan pahami alasan jawaban (25 menit)"]},
+Kamis:{title:"TIU — Verbal & figural",tasks:["Latihan sinonim, antonim, dan analogi (20 menit)","Latihan pola gambar/figural (20 menit)","Evaluasi kesalahan (20 menit)"]},
+Jumat:{title:"TWK — Sejarah & kebangsaan",tasks:["Pelajari sejarah nasional dan kebangkitan nasional (20 menit)","Pelajari NKRI, Bhinneka Tunggal Ika, dan bela negara (20 menit)","Kerjakan 10–15 soal TWK (20 menit)"]},
+Sabtu:{title:"Tryout mini + skill kantor",tasks:["Kerjakan tryout campuran dengan timer (45 menit)","Pelajari Word atau Excel (30 menit)","Catat 3 hal yang perlu diperbaiki (15 menit)"]},
+Minggu:{title:"Istirahat & recharge 🌸",tasks:["Istirahat, tidur cukup, dan lakukan kegiatan yang disukai","Opsional: baca ulang catatan ringan tanpa target"]}};
+const phases=[
+["Fondasi","15 Des 2026 – 14 Jan 2027",["Kenali format SKD: TWK, TIU, TKP","Mulai catatan ringkas tiap subtes","Bangun rutinitas belajar 1 jam/hari"]],
+["Kenali pola soal","15 Jan – 14 Feb 2027",["Latihan tipe soal TWK, TIU, dan TKP","Mulai latihan numerik dengan timer","Evaluasi topik yang paling sulit"]],
+["Perkuat dasar","15 Feb – 31 Mar 2027",["Perbanyak latihan soal per subtes","Pelajari Word dan dasar Excel","Jaga keseimbangan persiapan sekolah/kelulusan"]],
+["Latihan terarah","Apr – Mei 2027",["Tryout mini secara rutin","Analisis kesalahan, bukan hanya menghitung skor","Latihan administrasi dan komunikasi formal"]],
+["Simulasi & evaluasi","Jun – Jul 2027",["Simulasi CAT dengan batas waktu","Pantau pengumuman resmi BKN/SSCASN","Perbaiki strategi berdasarkan hasil tryout"]],
+["Siap seleksi","Menunggu pengumuman resmi",["Periksa syarat formasi dari sumber resmi","Siapkan dokumen sesuai pengumuman","Jangan percaya jadwal atau formasi yang belum diumumkan resmi"]]];
+const skills=[
+["Microsoft Word",["Membuat dan merapikan dokumen","Mengatur margin, spasi, tabel, header/footer","Membuat surat resmi sederhana"]],
+["Microsoft Excel",["Memahami sel, baris, kolom, dan format data","Latihan SUM, AVERAGE, MIN, MAX","Latihan IF, COUNTIF, dan lookup dasar"]],
+["Administrasi perkantoran",["Mengenali surat masuk dan surat keluar","Latihan penamaan dan pengarsipan berkas","Membuat daftar inventaris sederhana"]],
+["Komunikasi & etika kerja",["Berlatih menulis pesan/email formal","Latihan menyampaikan informasi dengan jelas","Pahami kerahasiaan data dan integritas"]]];
+const KEY='cpnsPlanner2027_v1';let data=JSON.parse(localStorage.getItem(KEY)||'{}');
+function save(){localStorage.setItem(KEY,JSON.stringify(data));renderProgress()}
+function checked(id){return !!data[id]}
+function task(id,label,sub=''){return `<div class="task"><input type="checkbox" data-id="${id}" ${checked(id)?'checked':''}><label>${label}${sub?`<small>${sub}</small>`:''}</label></div>`}
+function bind(){document.querySelectorAll('[data-id]').forEach(el=>el.addEventListener('change',e=>{data[e.target.dataset.id]=e.target.checked;save()}))}
+function showTab(id){document.querySelectorAll('section').forEach(s=>s.hidden=s.id!==id);document.querySelectorAll('nav button').forEach(b=>b.classList.toggle('active',b.dataset.tab===id));}
+document.querySelectorAll('nav button').forEach(b=>b.onclick=()=>showTab(b.dataset.tab));
+let activeDay='Senin';function renderDays(){document.getElementById('days').innerHTML=Object.keys(schedule).map(d=>`<button class="${d===activeDay?'active':''}" data-day="${d}">${d}</button>`).join('');document.querySelectorAll('[data-day]').forEach(b=>b.onclick=()=>{activeDay=b.dataset.day;renderDays()});let x=schedule[activeDay];document.getElementById('daycontent').innerHTML=`<h3>${x.title}</h3>${x.tasks.map((t,i)=>task('day_'+activeDay+'_'+i,t)).join('')}`;bind()}
+function renderRoadmap(){document.getElementById('roadmaplist').innerHTML=phases.map((p,i)=>`<div class="card"><span class="pill">Tahap ${i+1}</span><h3>${p[0]}</h3><p class="muted">${p[1]}</p>${p[2].map((t,j)=>task('phase_'+i+'_'+j,t)).join('')}</div>`).join('');bind()}
+function renderSkills(){document.getElementById('skilllist').innerHTML=skills.map((s,i)=>`<h3>${s[0]}</h3>${s[1].map((t,j)=>task('skill_'+i+'_'+j,t)).join('')}`).join('');bind()}
+function renderProgress(){let boxes=[...document.querySelectorAll('input[type=checkbox][data-id]')];let total=boxes.length,done=boxes.filter(b=>b.checked).length;let allKeys=Object.keys(data).filter(k=>data[k]===true);let totalTasks=7*3+phases.reduce((a,p)=>a+p[2].length,0)+skills.reduce((a,s)=>a+s[1].length,0);let completed=allKeys.filter(k=>k.startsWith('day_')||k.startsWith('phase_')||k.startsWith('skill_')).length;document.getElementById('allbar').style.width=(totalTasks?completed/totalTasks*100:0)+'%';document.getElementById('alltext').textContent=`${completed} dari ${totalTasks} checklist selesai`; }
+renderDays();renderRoadmap();renderSkills();document.querySelectorAll('input[type=checkbox][data-id]').forEach(b=>b.checked=checked(b.dataset.id));renderProgress();
+['twk','tiu','tkp'].forEach(id=>{document.getElementById(id).value=data[id]??'';document.getElementById(id).addEventListener('input',calc)});
+function calc(){let vals=['twk','tiu','tkp'].map(id=>Number(document.getElementById(id).value)||0);document.getElementById('total').textContent=vals.every((v,i)=>document.getElementById(['twk','tiu','tkp'][i]).value!=='')?vals.reduce((a,b)=>a+b,0):'—'}
+calc();document.getElementById('saveScore').onclick=()=>{['twk','tiu','tkp'].forEach(id=>data[id]=document.getElementById(id).value);save();document.getElementById('scoreMsg').textContent='Nilai tersimpan di perangkat ini 💗'};
+document.getElementById('export').onclick=()=>{let blob=new Blob([JSON.stringify(data,null,2)],{type:'application/json'}),a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='backup-progres-cpns-2027.json';a.click();URL.revokeObjectURL(a.href)};
+document.getElementById('importFile').onchange=async e=>{let f=e.target.files[0];if(!f)return;try{data=JSON.parse(await f.text());save();location.reload()}catch{alert('File backup tidak valid.')}};
+document.getElementById('reset').onclick=()=>{if(confirm('Hapus semua progres checklist dan nilai?')){data={};save();location.reload()}};
+</script></body></html>
